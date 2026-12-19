@@ -1,0 +1,6 @@
+# Local secrets (never commit API keys)
+shared/config.local.js
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db

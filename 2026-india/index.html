@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 India — Travel Itinerary Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+  <main class="viewport">
+    <div id="map-stage" class="map-stage" aria-label="Travel itinerary map">
+      <div id="map" class="map-canvas"></div>
+      <svg
+        id="itinerary-overlay"
+        class="itinerary-overlay"
+        viewBox="0 0 1600 900"
+        preserveAspectRatio="xMidYMid meet"
+        xmlns="http://www.w3.org/2000/svg"
+      ></svg>
+
+      <!-- Hidden by default; toggle with "E" key or ?edit=1 -->
+      <aside id="edit-bar" class="edit-bar" hidden>
+        <span class="edit-pill">Edit Mode</span>
+        <span id="edit-coords" class="edit-readout"></span>
+        <button id="btn-toggle-theme" type="button" class="edit-btn">Theme: Light</button>
+        <button id="btn-copy-layout" type="button" class="edit-btn edit-btn-primary">Copy Layout JSON</button>
+        <button id="btn-exit-edit" type="button" class="edit-btn">Done (E)</button>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/config.local.js"></script>
+  <script src="../shared/map-style.js"></script>
+  <script src="./itinerary.js"></script>
+  <script src="../shared/app.js"></script>
+</body>
+</html>
