@@ -8,6 +8,7 @@
   const config = {
     ...baseConfig,
     ...(overrides.mapTypeId !== undefined ? { mapTypeId: overrides.mapTypeId } : {}),
+    ...(overrides.mapLanguage !== undefined ? { mapLanguage: overrides.mapLanguage } : {}),
     ...(overrides.basemapFilter !== undefined ? { basemapFilter: overrides.basemapFilter } : {}),
     canvas: { ...(baseConfig.canvas || {}), ...(overrides.canvas || {}) },
   };
@@ -842,7 +843,10 @@
     };
 
     const script = document.createElement("script");
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&v=weekly&callback=__itimapInitGoogleMaps`;
+    const langParam = config.mapLanguage
+      ? `&language=${encodeURIComponent(config.mapLanguage)}`
+      : "";
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&v=weekly${langParam}&callback=__itimapInitGoogleMaps`;
     script.async = true;
     script.defer = true;
     script.onerror = () => {

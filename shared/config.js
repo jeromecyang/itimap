@@ -18,6 +18,9 @@ window.ITIMAP_CONFIG = {
   // Google Maps basemap type: "roadmap" (no hillshade), "terrain" (with hillshade), "satellite", or "hybrid"
   mapTypeId: "terrain",
 
+  // Google Maps basemap label language (e.g. "zh-TW", "en")
+  mapLanguage: "zh-TW",
+
   // Softens baked-in terrain hillshades without altering Google Maps default colors
   // (applied only to the basemap, never to the SVG overlay). Set to "none" to disable.
   basemapFilter: "contrast(0.56) brightness(1.13) saturate(1.38)",

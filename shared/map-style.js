@@ -5,14 +5,73 @@
  * - Keeps hillshades gentle while boosting natural landcover, parks, and water
  *   so greens, warm plains/desert, and rivers feel vibrant and pleasing.
  * - Shows only primary highways in a subtle muted tone; hides secondary/local roads.
- * - Hides all default labels and urban clutter.
+ * - Hides default basemap clutter, keeping only minimal city labels in very light colors.
  */
 window.ITIMAP_MAP_STYLE = [
-  // Hide all default basemap labels
+  // Hide non-city basemap labels (hide per-category rather than `all` so city labels still render)
   {
-    featureType: "all",
+    featureType: "administrative.country",
     elementType: "labels",
     stylers: [{ visibility: "off" }],
+  },
+  {
+    featureType: "administrative.province",
+    elementType: "labels",
+    stylers: [{ visibility: "off" }],
+  },
+  {
+    featureType: "administrative.neighborhood",
+    elementType: "labels",
+    stylers: [{ visibility: "off" }],
+  },
+  {
+    featureType: "administrative.land_parcel",
+    elementType: "labels",
+    stylers: [{ visibility: "off" }],
+  },
+  {
+    featureType: "landscape",
+    elementType: "labels",
+    stylers: [{ visibility: "off" }],
+  },
+  {
+    featureType: "poi",
+    elementType: "labels",
+    stylers: [{ visibility: "off" }],
+  },
+  {
+    featureType: "road",
+    elementType: "labels",
+    stylers: [{ visibility: "off" }],
+  },
+  {
+    featureType: "transit",
+    elementType: "labels",
+    stylers: [{ visibility: "off" }],
+  },
+  {
+    featureType: "water",
+    elementType: "labels",
+    stylers: [{ visibility: "off" }],
+  },
+
+  // Minimal basemap labels: keep city names in very light, low-contrast tones.
+  // Note: Do NOT set `labels.icon` to `visibility: "off"` — in Google Maps terrain
+  // tiles at regional zooms, city labels are icon-anchored and disappear if icons are off.
+  {
+    featureType: "administrative.locality",
+    elementType: "labels.text.fill",
+    stylers: [{ color: "#9C9890" }],
+  },
+  {
+    featureType: "administrative.locality",
+    elementType: "labels.text.stroke",
+    stylers: [{ color: "#ECEAE4" }, { weight: 1.5 }],
+  },
+  {
+    featureType: "administrative.locality",
+    elementType: "labels.icon",
+    stylers: [{ lightness: 85 }, { saturation: -100 }],
   },
 
   // Slightly more vibrant, pleasing natural landscapes & parks
