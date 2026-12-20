@@ -14,6 +14,8 @@ itimap/
 │   ├── styles.css
 │   └── app.js
 ├── _template/              # Copy this folder to start any new trip
+├── 2025-brazil/
+├── 2025-mediterranean/
 ├── 2026-india/
 ├── 2026-scotland/
 ├── 2026-bolivia-chile/
